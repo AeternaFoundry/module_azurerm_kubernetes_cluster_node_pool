@@ -93,6 +93,11 @@ Optional:
             - protocol (optional)
         - application_security_group_ids (optional)
         - node_public_ip_tags (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - upgrade_settings (block):
         - drain_timeout_in_minutes (optional)
         - max_surge (optional)
@@ -198,6 +203,12 @@ EOT
       })))
       application_security_group_ids = optional(list(string))
       node_public_ip_tags            = optional(map(string))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
     upgrade_settings = optional(object({
       drain_timeout_in_minutes      = optional(number)

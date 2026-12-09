@@ -115,6 +115,16 @@ resource "azurerm_kubernetes_cluster_node_pool" "kubernetes_cluster_node_pools" 
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "upgrade_settings" {
     for_each = each.value.upgrade_settings != null ? [each.value.upgrade_settings] : []
     content {
